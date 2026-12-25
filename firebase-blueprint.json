@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private filmmaker account profile and studio preferences.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "defaultLanguage": { "type": "string", "enum": ["English", "Telugu", "Hindi"] },
+        "defaultStyle": { "type": "string", "maxLength": 80 },
+        "defaultResolution": { "type": "string", "enum": ["720p", "1080p"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "email", "defaultLanguage", "defaultStyle", "defaultResolution", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A movie production workspace belonging to a single owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "logline": { "type": "string", "maxLength": 600 },
+        "format": { "type": "string", "enum": ["Short Film", "Feature Film", "Animated Movie", "Realistic Cinematic", "Series Pilot"] },
+        "genre": { "type": "string", "enum": ["Horror", "Action", "Romance", "Comedy", "Thriller", "Fantasy", "Science Fiction", "Drama"] },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"] },
+        "targetDurationMin": { "type": "number" },
+        "audience": { "type": "string", "maxLength": 60 },
+        "style": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Draft", "Pre-Production", "In Production", "Editing", "Completed"] },
+        "coverImageUrl": { "type": "string", "maxLength": 600 },
+        "sceneCount": { "type": "number" },
+        "characterCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "format", "genre", "language", "targetDurationMin", "audience", "style", "status", "sceneCount", "characterCount", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Story draft, enhanced narrative, and screenplay document for a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rawStory": { "type": "string", "maxLength": 60000 },
+        "enhancedStory": { "type": "string", "maxLength": 80000 },
+        "screenplay": { "type": "string", "maxLength": 120000 },
+        "plotTwists": { "type": "string", "maxLength": 20000 },
+        "notes": { "type": "string", "maxLength": 10000 },
+        "manualEdited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "rawStory", "enhancedStory", "screenplay", "manualEdited", "createdAt", "updatedAt"]
+    },
+    "Character": {
+      "title": "Character",
+      "description": "Character bible entry with permanent identity lock, physical DNA profile, and voice assignment.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "permanentId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ageDescription": { "type": "string", "maxLength": 120 },
+        "genderPresentation": { "type": "string", "maxLength": 80 },
+        "faceShape": { "type": "string", "maxLength": 120 },
+        "skinTone": { "type": "string", "maxLength": 120 },
+        "eyeShapeAndColor": { "type": "string", "maxLength": 160 },
+        "noseStructure": { "type": "string", "maxLength": 160 },
+        "hairstyle": { "type": "string", "maxLength": 160 },
+        "hairColor": { "type": "string", "maxLength": 100 },
+        "facialHair": { "type": "string", "maxLength": 120 },
+        "bodyStructure": { "type": "string", "maxLength": 160 },
+        "heightDescription": { "type": "string", "maxLength": 100 },
+        "distinctiveFeatures": { "type": "string", "maxLength": 600 },
+        "defaultClothing": { "type": "string", "maxLength": 800 },
+        "personality": { "type": "string", "maxLength": 800 },
+        "physicalAppearance": { "type": "string", "maxLength": 1000 },
+        "clothing": { "type": "string", "maxLength": 800 },
+        "voiceDescription": { "type": "string", "maxLength": 500 },
+        "voiceName": { "type": "string", "enum": ["Puck", "Charon", "Kore", "Fenrir", "Zephyr"] },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"] },
+        "background": { "type": "string", "maxLength": 1500 },
+        "referenceImageUrl": { "type": "string", "maxLength": 600 },
+        "consistencyPrompt": { "type": "string", "maxLength": 1200 },
+        "identityLocked": { "type": "boolean" },
+        "currentVersionNumber": { "type": "number" },
+        "activeAppearanceVersionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "name", "voiceName", "language", "createdAt", "updatedAt"]
+    },
+    "CharacterReference": {
+      "title": "CharacterReference",
+      "description": "Categorized approved/draft reference image in a character's reference library.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "characterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["front_portrait", "side_profile", "three_quarter", "full_body", "expression", "clothing"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "approved": { "type": "boolean" },
+        "isPrimary": { "type": "boolean" },
+        "appearanceVersionId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "source": { "type": "string", "enum": ["ai-generated", "uploaded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "characterId", "category", "label", "imageUrl", "mimeType", "approved", "isPrimary", "source", "createdAt", "updatedAt"]
+    },
+    "CharacterVersion": {
+      "title": "CharacterVersion",
+      "description": "Immutable snapshot of a character's locked identity and controlled appearance variant.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "characterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionNumber": { "type": "number" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "changeType": { "type": "string", "enum": ["initial", "appearance_override", "reference_update", "identity_edit", "restored"] },
+        "clothing": { "type": "string", "maxLength": 800 },
+        "hairstyle": { "type": "string", "maxLength": 200 },
+        "facialExpression": { "type": "string", "maxLength": 200 },
+        "bodyPose": { "type": "string", "maxLength": 200 },
+        "accessories": { "type": "string", "maxLength": 400 },
+        "makeup": { "type": "string", "maxLength": 400 },
+        "identitySnapshot": { "type": "object" },
+        "referenceUrls": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "characterId", "versionNumber", "label", "changeType", "identitySnapshot", "createdAt"]
+    },
+    "ConsistencyCheck": {
+      "title": "ConsistencyCheck",
+      "description": "Visual consistency review comparing generated scene or portrait imagery against approved character references.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "characterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sceneId": { "type": "string", "maxLength": 128 },
+        "appearanceVersionId": { "type": "string", "maxLength": 128 },
+        "generatedImageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "referenceImageUrls": { "type": "array" },
+        "overallStatus": { "type": "string", "enum": ["consistent", "minor_drift", "flagged", "error", "unverified"] },
+        "similarityAssessment": { "type": "string", "maxLength": 1200 },
+        "visualFlags": { "type": "array" },
+        "providerLimitations": { "type": "string", "maxLength": 600 },
+        "reviewDecision": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewNotes": { "type": "string", "maxLength": 600 },
+        "modelUsed": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "characterId", "generatedImageUrl", "overallStatus", "similarityAssessment", "visualFlags", "providerLimitations", "reviewDecision", "createdAt", "updatedAt"]
+    },
+    "Scene": {
+      "title": "Scene",
+      "description": "Structured screenplay scene with visual prompt, cinematography, character consistency bindings, and media links.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sceneNumber": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 200 },
+        "timeOfDay": { "type": "string", "maxLength": 60 },
+        "charactersPresent": { "type": "array" },
+        "characterBindings": { "type": "array" },
+        "consistencyStatus": { "type": "string", "enum": ["unchecked", "consistent", "minor_drift", "flagged", "approved", "rejected"] },
+        "description": { "type": "string", "maxLength": 3000 },
+        "dialogue": { "type": "string", "maxLength": 5000 },
+        "cameraAngle": { "type": "string", "maxLength": 120 },
+        "cameraMovement": { "type": "string", "maxLength": 120 },
+        "lighting": { "type": "string", "maxLength": 200 },
+        "atmosphere": { "type": "string", "maxLength": 200 },
+        "durationSec": { "type": "number" },
+        "visualPrompt": { "type": "string", "maxLength": 2500 },
+        "backgroundImageUrl": { "type": "string", "maxLength": 600 },
+        "backgroundPrompt": { "type": "string", "maxLength": 1500 },
+        "lipsyncAudioUrl": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "videoUrl": { "type": "string", "maxLength": 600 },
+        "videoStatus": { "type": "string", "enum": ["idle", "queued", "generating", "ready", "failed"] },
+        "videoError": { "type": "string", "maxLength": 1000 },
+        "audioUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "approved", "rendering", "ready"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "sceneNumber", "title", "durationSec", "videoStatus", "status", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata record referencing a file stored in server object storage.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["image", "video", "voice", "music", "sfx", "upload"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "source": { "type": "string", "enum": ["ai-generated", "synthesized", "uploaded", "rendered"] },
+        "sceneId": { "type": "string", "maxLength": 128 },
+        "characterId": { "type": "string", "maxLength": 128 },
+        "durationSec": { "type": "number" },
+        "sizeBytes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "kind", "title", "mimeType", "url", "source", "createdAt"]
+    },
+    "Timeline": {
+      "title": "Timeline",
+      "description": "Multi-track movie editor state with ordered clips, audio tracks, subtitles, and overlays.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "zoom": { "type": "number" },
+        "clips": { "type": "array" },
+        "audioTracks": { "type": "array" },
+        "subtitles": { "type": "array" },
+        "textOverlays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "title", "zoom", "clips", "audioTracks", "subtitles", "textOverlays", "createdAt", "updatedAt"]
+    },
+    "ExportJob": {
+      "title": "ExportJob",
+      "description": "FFmpeg MP4 render export job metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "resolution": { "type": "string", "enum": ["720p", "1080p"] },
+        "status": { "type": "string", "enum": ["queued", "rendering", "completed", "failed"] },
+        "progress": { "type": "number" },
+        "outputUrl": { "type": "string", "maxLength": 600 },
+        "error": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "jobId", "title", "resolution", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Immutable activity record for project history tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "entityType": { "type": "string", "enum": ["project", "story", "character", "scene", "voice", "music", "timeline", "export"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "action", "summary", "entityType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and studio preferences (strictly owner-readable/writable)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Top-level movie projects owned by individual users."
+    },
+    "/projects/{projectId}/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Stories and screenplays belonging to a project."
+    },
+    "/projects/{projectId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/Character" },
+      "description": "Character bibles and permanent identity locks belonging to a project."
+    },
+    "/projects/{projectId}/characterRefs/{refId}": {
+      "schema": { "$ref": "#/entities/CharacterReference" },
+      "description": "Categorized reference image library entries for characters."
+    },
+    "/projects/{projectId}/characterVersions/{versionId}": {
+      "schema": { "$ref": "#/entities/CharacterVersion" },
+      "description": "Append-only version history of character identities and appearance variants."
+    },
+    "/projects/{projectId}/consistencyChecks/{checkId}": {
+      "schema": { "$ref": "#/entities/ConsistencyCheck" },
+      "description": "Visual consistency review records comparing generated imagery against approved references."
+    },
+    "/projects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/Scene" },
+      "description": "Scene breakdowns and visual/video links belonging to a project."
+    },
+    "/projects/{projectId}/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Project media library references pointing to object storage."
+    },
+    "/projects/{projectId}/timelines/{timelineId}": {
+      "schema": { "$ref": "#/entities/Timeline" },
+      "description": "Multi-track editing timelines belonging to a project."
+    },
+    "/projects/{projectId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/ExportJob" },
+      "description": "Rendered MP4 export jobs belonging to a project."
+    },
+    "/projects/{projectId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Append-only project history log."
+    }
+  }
+}

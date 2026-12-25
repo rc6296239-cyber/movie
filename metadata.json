@@ -1,0 +1,6 @@
+{
+  "name": "CineForge AI",
+  "description": "End-to-end AI filmmaking platform for transforming stories into screenplays, characters, scenes, voices, soundtracks, and rendered MP4 movies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
