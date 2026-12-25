@@ -337,7 +337,8 @@ service cloud.firestore {
       allow delete: if isVerifiedUser() && isValidId(projectId) && existing().ownerId == request.auth.uid;
 
       match /stories/{storyId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(storyId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(storyId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(storyId) &&
@@ -359,7 +360,8 @@ service cloud.firestore {
       }
 
       match /characters/{characterId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(characterId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(characterId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(characterId) &&
@@ -391,7 +393,8 @@ service cloud.firestore {
       }
 
       match /characterRefs/{refId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(refId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(refId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(refId) &&
@@ -415,7 +418,8 @@ service cloud.firestore {
       }
 
       match /characterVersions/{versionId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(versionId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(versionId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(versionId) &&
@@ -427,7 +431,8 @@ service cloud.firestore {
       }
 
       match /consistencyChecks/{checkId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(checkId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(checkId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(checkId) &&
@@ -450,7 +455,8 @@ service cloud.firestore {
       }
 
       match /scenes/{sceneId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(sceneId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(sceneId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(sceneId) &&
@@ -472,7 +478,8 @@ service cloud.firestore {
       }
 
       match /mediaAssets/{assetId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(assetId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(assetId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(assetId) &&
@@ -484,7 +491,8 @@ service cloud.firestore {
       }
 
       match /timelines/{timelineId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(timelineId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(timelineId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(timelineId) &&
@@ -506,7 +514,8 @@ service cloud.firestore {
       }
 
       match /exports/{exportId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(exportId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(exportId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(exportId) &&
@@ -531,7 +540,8 @@ service cloud.firestore {
       }
 
       match /history/{historyId} {
-        allow get: if isSignedIn() && isValidId(projectId) && isValidId(historyId) && existing().ownerId == request.auth.uid;
+        allow get: if isSignedIn() && isValidId(projectId) && isValidId(historyId) &&
+          ((resource == null && isProjectOwner(projectId)) || (resource != null && existing().ownerId == request.auth.uid));
         allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
         allow create: if isVerifiedUser() &&
           isValidId(projectId) && isValidId(historyId) &&
